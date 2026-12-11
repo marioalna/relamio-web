@@ -1,0 +1,239 @@
+.price2 {
+  background: var(--card);
+  text-align: center;
+  padding-block: 56px 64px;
+}
+.price2 h2 {
+  font-size: clamp(40px, 11vw, 88px);
+  line-height: .95;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.price2 h2 em {
+  font-style: normal;
+  color: var(--acc);
+}
+.fw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 26px;
+}
+.fw-apple {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #000;
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font: 600 16px/1 inherit;
+  transition: opacity .4s, transform .4s;
+}
+.fw-apple svg {
+  width: 18px;
+  height: 18px;
+}
+.fw-apple.tapped {
+  box-shadow: 0 0 0 6px rgba(0, 0, 0, .12);
+}
+.fw.in .fw-apple {
+  opacity: .35;
+}
+.fw-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  width: min(100%, 340px);
+}
+.fw-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.fw-d b {
+  font-size: 12px;
+  color: var(--ink2);
+  font-weight: 700;
+}
+.fw-d span {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 12px;
+  background: var(--raised);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.fw-d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  display: block;
+}
+.fw-d.on span {
+  box-shadow: 0 8px 18px -12px rgba(27, 26, 25, .5);
+}
+.fw-d.on img {
+  opacity: 1;
+}
+.fw-ok {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fw-ok p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 8px 14px 8px 9px;
+  background: var(--raised);
+  color: var(--ink2);
+  opacity: .35;
+  transition:
+    opacity .3s,
+    background .3s,
+    color .3s;
+}
+.fw-ok p i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+.fw-ok p.on {
+  opacity: 1;
+  background: #E5F3EA;
+  color: #1F6E3E;
+}
+.fw-ok p.on i {
+  border: 0;
+  background: #2E9E5B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+.fw-pr {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .5s, transform .6s var(--spring);
+  margin-top: 6px;
+}
+.fw.pr .fw-pr {
+  opacity: 1;
+  transform: none;
+}
+.fw-big {
+  font-size: 19px;
+  color: var(--ink2);
+}
+.fw-big b {
+  color: var(--ink);
+  font-family: var(--disp);
+  font-size: 24px;
+}
+.fw-big em {
+  font-style: normal;
+  color: var(--acc);
+}
+.fw-small {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+.close2 {
+  background: var(--night);
+  color: #FFF8EE;
+  text-align: center;
+  padding-block: 64px 140px;
+}
+.cl-q p {
+  font-family: var(--disp);
+  font-size: clamp(22px, 6vw, 34px);
+  line-height: 1.25;
+  color: #8F8A84;
+  position: relative;
+  display: table;
+  margin: 0 auto;
+}
+.cl-q p::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 55%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s cubic-bezier(.3, .7, .2, 1);
+}
+.cl-q p.x {
+  color: #5E5A55;
+  transition: color .3s .2s;
+}
+.cl-q p.x::after {
+  transform: scaleX(1);
+}
+.cl-h {
+  font-size: clamp(42px, 11.5vw, 96px);
+  line-height: .95;
+  margin-top: 26px;
+  opacity: 0;
+  text-wrap: balance;
+}
+.cl.done .cl-h {
+  opacity: 1;
+}
+.close2 .cta {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.close2 .cta small {
+  color: #BDB8B1;
+  font-size: 14px;
+}
+.close2 .links {
+  color: #BDB8B1;
+  font-size: 14px;
+  margin-top: 44px;
+}
+.close2 .links a {
+  color: #F4F2EF;
+  margin: 0 8px;
+  text-decoration: none;
+}
+.fw-d {
+  width: 100%;
+}
+.fw-d span {
+  position: relative;
+  height: 0;
+  padding-top: 125%;
+  aspect-ratio: auto;
+}
+.fw-d img {
+  position: absolute;
+  inset: 0;
+}
+.fw-apple {
+  font-family: inherit;
+}
+.cl-q p {
+  font-variation-settings: "SOFT" 100;
+}
+.dock {
+  transition: transform .45s var(--spring);
+}
+.dock.away {
+  transform: translateY(115%);
+}

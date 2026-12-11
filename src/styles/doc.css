@@ -1,0 +1,20 @@
+:root{--acc:#D63A1F;--ink:#1B1A19;--ink2:#5E5A55;--paper:#F4F2EF;--line:#E2DDD6}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2')}
+*{box-sizing:border-box}
+body.doc{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.doc-top{background:var(--acc);padding:14px max(20px,env(safe-area-inset-left))}
+.doc-brand{display:inline-flex;align-items:center;gap:10px;color:#FFF8EE;text-decoration:none;font:800 24px/1 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100}
+.doc-brand img{border-radius:22.5%;box-shadow:0 0 0 1.5px rgba(255,248,238,.8)}
+.doc-main{max-width:680px;margin:0 auto;padding:34px 20px 40px}
+.doc-main h1{font:800 clamp(34px,8vw,48px)/1.02 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em;margin:0 0 10px}
+.doc-main h2{font:800 23px/1.15 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 50;margin:34px 0 8px}
+.doc-main h3{font:800 19px/1.2 Fraunces,Georgia,serif;margin:24px 0 6px}
+.doc-main a{color:var(--acc)}
+.doc-main code{font:inherit;color:var(--ink)}
+.doc-main ul{padding-left:20px}.doc-main li{margin:6px 0}
+.doc-main table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0;display:block;overflow-x:auto}
+.doc-main th,.doc-main td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.doc-foot{background:#1B1A19;color:#BDB8B1;text-align:center;padding:34px 20px max(34px,env(safe-area-inset-bottom));font-size:14px}
+.doc-foot p a{color:#F4F2EF;margin:0 9px;text-decoration:none}
+.doc-store{display:inline-block;margin-bottom:18px}
+.doc-store img{height:44px;width:auto;display:block}

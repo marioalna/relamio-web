@@ -1,0 +1,20 @@
+.badge,
+.d14-island:not(.is-inline) .badge,
+.dock .badge {
+  display: inline-block;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  line-height: 0;
+  flex: none;
+}
+.badge img {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+.close2 .badge img {
+  height: 50px;
+}

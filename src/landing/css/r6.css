@@ -1,0 +1,229 @@
+.sh {
+  width: min(100%, 350px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.sh-chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 330px;
+}
+.sh-chips button {
+  position: relative;
+  z-index: 1;
+  height: 42px;
+  padding: 0 15px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform .4s var(--spring), border-color .3s;
+}
+.sh-chips button:active {
+  transform: scale(.94);
+}
+.sh-chips button span {
+  font: 800 16px/1 var(--disp);
+  font-variation-settings: "SOFT" 50;
+  letter-spacing: -.01em;
+  transition: color .3s;
+}
+.sh-chips button[aria-checked=true] {
+  border-color: transparent;
+}
+.sh-chips button[aria-checked=true] span {
+  color: var(--acct);
+}
+.sh-logos .sh-chips button {
+  padding: 0 14px;
+  border-radius: 14px;
+  height: 44px;
+}
+.sh-chips img {
+  display: block;
+  height: 19px;
+  width: auto;
+  max-width: 96px;
+}
+.sh-chips img[src*=mercadona] {
+  height: 15px;
+}
+.sh-chips img[src*=dia] {
+  height: 24px;
+}
+.sh-chips img[src*=carrefour] {
+  height: 24px;
+}
+.sh-pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  height: 42px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--acc), 0 10px 20px -10px rgba(212, 58, 32, .6);
+  transition: transform .55s var(--spring), width .55s var(--spring);
+}
+.sh-logos .sh-pill {
+  height: 44px;
+  border-radius: 14px;
+}
+.sh-tk {
+  width: 100%;
+  text-align: left;
+}
+.sh-tk {
+  background: #fff;
+  color: var(--ink);
+  padding: 14px 18px 20px;
+  font-size: 15px;
+  box-shadow: 0 14px 34px -18px rgba(27, 26, 25, .45);
+  border-radius: 4px;
+  -webkit-mask:
+    radial-gradient(
+      circle 7px at 50% 100%,
+      transparent 6.5px,
+      #000 7px) bottom/18px 100% repeat-x;
+  mask:
+    radial-gradient(
+      circle 7px at 50% 100%,
+      transparent 6.5px,
+      #000 7px) bottom/18px 100% repeat-x;
+}
+.sh-v {
+  display: inline-block;
+  min-width: 56px;
+  text-align: right;
+}
+.sh-where {
+  font-style: normal;
+  display: inline-block;
+}
+.sh-tot {
+  font: 800 34px/1 var(--disp);
+  color: var(--acc);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+.cd .c2-head {
+  align-items: center;
+  gap: 10px;
+}
+.cd-wk {
+  position: relative;
+  display: flex;
+  gap: 2px;
+}
+.cd-wk i {
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  font: 700 12.5px/1 var(--text);
+  font-style: normal;
+  color: var(--ink3);
+  border-radius: 50%;
+  transition: color .3s;
+}
+.cd-wk i.on {
+  color: #fff;
+}
+.cd-wk i.set::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--acc);
+  opacity: .55;
+}
+.cd-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 4px 10px -3px rgba(212, 58, 32, .6);
+  transition: transform .6s var(--spring);
+}
+.cd-name {
+  display: none;
+}
+.cd .c2-clock {
+  margin-left: auto;
+}
+.cw {
+  width: min(100%, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cw-wk {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  height: 104px;
+}
+.cw-d {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.cw-d i {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 800 15px/1 var(--text);
+  font-style: normal;
+  color: #77726B;
+  border: 2px solid #34322F;
+  transition:
+    background .35s,
+    border-color .35s,
+    color .35s,
+    box-shadow .35s;
+}
+.cw-d.set i {
+  border-color: var(--acc-night);
+  color: var(--cream2);
+}
+.cw-d.on i {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+  box-shadow: 0 0 0 5px rgba(212, 58, 32, .25);
+}
+.cw-ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cw-ph img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--night);
+  margin-top: -9px;
+}
+.cw-ph img:first-child {
+  margin-top: 0;
+}
+.cw .c2 {
+  margin: 0;
+}

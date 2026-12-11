@@ -1,0 +1,119 @@
+.d14 .dt-st {
+  display: none;
+}
+.d14:not(.is-inline) .dt-in {
+  display: none;
+}
+.d14:not(.is-inline) .dt-st {
+  display: block;
+}
+.d14 .dt-sub {
+  display: block;
+}
+.d14-island:not(.is-inline) {
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  width: min(calc(100% - 20px), 390px);
+  bottom: max(10px, env(safe-area-inset-bottom));
+  border-radius: 999px;
+  border: 0;
+  background: rgba(27, 26, 25, .88);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  padding: 6px 6px 6px 7px;
+  gap: 10px;
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .07) inset;
+}
+.d14-island {
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  width: 100%;
+}
+.d14-island:not(.is-inline) .dock-ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  box-shadow: none;
+}
+.d14-island:not(.is-inline) .dock-t {
+  color: #FFF8EE;
+  font-size: 19px;
+}
+.d14-island:not(.is-inline) .dock-t small {
+  color: #BDB8B1;
+  font-size: 12px;
+}
+.d14-island:not(.is-inline) .badge {
+  height: 42px;
+  border-radius: 999px;
+  background: #FFF8EE;
+  color: #1B1A19;
+  border: 0;
+  padding: 0 14px 0 11px;
+}
+.d14-island.away {
+  transform: translateY(140%);
+}
+.d14-live:not(.is-inline) {
+  padding-top: 9px;
+  padding-bottom: max(9px, env(safe-area-inset-bottom));
+  background: rgba(255, 252, 248, .9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  border-top: 0;
+  box-shadow: 0 -10px 24px -18px rgba(27, 26, 25, .45);
+}
+.d14-live:not(.is-inline) .dock-ic {
+  width: 40px;
+  height: 40px;
+}
+.d14-live:not(.is-inline) .dock-t {
+  font-size: 19px;
+}
+.d14-live:not(.is-inline) .dock-t small {
+  font-size: 12.5px;
+  color: var(--acc);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.d14-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--acc);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: opacity .3s;
+}
+.d14-live.is-inline .d14-bar {
+  opacity: 0;
+}
+.d14-live .dock-t {
+  min-width: 0;
+}
+.cl-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  font: 800 26px/1 var(--disp);
+  font-variation-settings: "SOFT" 100;
+  color: #FFF8EE;
+  opacity: 0;
+  transition: opacity .6s .3s;
+}
+.cl.done + .cl-brand,
+.cl-brand {
+  opacity: 1;
+}
+.cl-brand img {
+  border-radius: 22.5%;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .6);
+}

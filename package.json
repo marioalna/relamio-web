@@ -1,0 +1,16 @@
+{
+  "name": "relamio-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "node tools/bundle.mjs",
+    "dev": "npm run bundle && astro dev",
+    "build": "npm run bundle && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.5.0",
+    "esbuild": "^0.28.2"
+  }
+}

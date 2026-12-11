@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://relamio.com/sitemap-index.xml

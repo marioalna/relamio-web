@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import '../generated/landing.css';
+import script from '../generated/landing.js?url';
+import body from '../landing/body.html?raw';
+const inner = body.replace(/^<body[^>]*>/, '');
+const cls = (body.match(/^<body class="([^"]*)"/) || [])[1] || '';
+---
+<Base title="Relamio · Tus comidas de la semana, resueltas" description="Eliges los platos que te apetecen y Relamio te organiza la semana: qué comes cada día, una compra al precio de tu súper y cocinar solo los días que elijas. Tu primera semana, gratis y sin tarjeta." path="/">
+<body class={cls}>
+  <Fragment set:html={inner} />
+  <script is:inline src={script}></script>
+</body>
+</Base>
