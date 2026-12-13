@@ -1,0 +1,18 @@
+/* Android waitlist (src/scripts/rl.js). Inherits the text colour, so it sits on dark or light. */
+.wl{width:min(100%,360px);margin:0 auto;text-align:center}
+.wl-t{font-size:14px;line-height:1.45;margin:0 0 10px;opacity:.85;text-wrap:balance}
+.wl-t a{color:inherit;text-underline-offset:3px}
+.wl-f{display:flex;gap:8px}
+.wl-f input{flex:1;min-width:0;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(143,138,131,.55);background:rgba(255,255,255,.06);color:inherit;font-family:inherit;font-size:16px}
+.wl-f input::placeholder{color:inherit;opacity:.55}
+.wl-f input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.wl-f button{flex:none;height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--acc);color:#FFF8EE;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.wl-f button:disabled{opacity:.6}
+.wl-m{min-height:0;margin:8px 0 0;font-size:14px}
+.wl-m:empty{display:none}
+.wl-ok{margin:0;font-weight:700}
+.wl-ask{margin-top:2px;padding:4px 6px;background:none;border:0;color:#8F8A84;font-family:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wl-pill{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#FFF8EE;color:#1B1A19;font-weight:700;font-size:16px;text-decoration:none}
+.is-android .close2 .cta small{display:none}
+.doc-foot .wl{margin-bottom:24px}
+.doc-foot .wl-t a{margin:0;text-decoration:underline}

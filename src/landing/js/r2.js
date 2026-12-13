@@ -462,7 +462,7 @@
       }
     };
   };
-  R.badge = '<a class="badge" href="https://apps.apple.com/es/app/relamio/id6826261326" data-store><img src="/img/app-store-badge.svg" alt="Descargar en el App Store" width="120" height="40"></a>';
+  R.badge = `<a class="badge" href="${RL.store()}" data-store><img src="/img/app-store-badge.svg" alt="Descargar en el App Store" width="120" height="40"></a>`;
   R.visible = (el, f, th = 0.35) => {
     let on = false;
     new IntersectionObserver(([e]) => {
@@ -473,6 +473,8 @@
     }, { threshold: th }).observe(el);
   };
   addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-badge]").forEach((e) => e.outerHTML = R.badge);
+    // On Android there is no app yet: the dock offers "Avísame" (jumps to the form), the close shows the form.
+    document.querySelectorAll("[data-badge]").forEach((e) => e.outerHTML = !RL.android ? R.badge : e.closest(".dock") ? '<a class="wl-pill" href="#android">Avísame</a>' : '<div data-wl id="android"></div>');
+    RL.mount();
   });
 })();

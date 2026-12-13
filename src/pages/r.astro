@@ -1,0 +1,55 @@
+---
+// Invite page: https://relamio.com/r?c=CODE (the code is read in the browser, see src/scripts/r.js).
+import Base from '../layouts/Base.astro';
+import '../styles/doc.css';
+import script from '../generated/r.js?url';
+const store = 'https://apps.apple.com/es/app/relamio/id6826261326';
+---
+<Base title="Te han regalado una semana de Relamio" description="Empiezas con dos semanas gratis en vez de una. Sin tarjeta." path="/r" ct="invite" noindex>
+<body class="doc ri">
+  <main class="ri-main">
+    <a href="/" class="ri-icon"><img src="/img/icon.png" alt="Relamio" width="64" height="64"></a>
+    <h1>Te han regalado una semana de Relamio</h1>
+    <p class="ri-lede">Empiezas con dos semanas gratis en vez de una. Sin tarjeta.</p>
+    <div data-wl-android></div>
+    <ol class="ri-steps">
+      <li><i>1</i><div><p>Descarga Relamio</p><a class="ri-store" data-store href={store}><img src="/img/app-store-badge.svg" alt="Descargar en el App Store" width="120" height="40"></a></div></li>
+      <li class="ri-c"><i>2</i><div><p>Vuelve aquí y toca «Abrir en Relamio»</p><a class="ri-open" href="/">Abrir en Relamio</a></div></li>
+      <li class="ri-c"><i>3</i><div><p>¿No se abre? En la app: Tú › Regala una semana › «Tengo un código»</p><button type="button" class="ri-code"><b></b><small class="ri-copy">Toca para copiar</small></button></div></li>
+    </ol>
+    <p class="ri-home"><a href="/">Conoce Relamio</a></p>
+  </main>
+  <script is:inline src={script}></script>
+</body>
+</Base>
+
+<style is:global>
+.ri{min-height:100dvh;display:flex}
+.ri-main{width:min(100%,440px);margin:auto;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center}
+.ri-icon{display:inline-block}
+.ri-icon img{display:block;border-radius:22.5%;box-shadow:0 8px 20px -8px rgba(60,10,0,.45)}
+.ri h1{font:800 clamp(28px,7.6vw,38px)/1.05 Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;letter-spacing:-.02em;margin:16px 0 8px;text-wrap:balance}
+.ri-lede{margin:0 0 18px;color:var(--ink2);font-size:16px;line-height:1.4;text-wrap:balance}
+.ri-steps{list-style:none;margin:0;padding:0;text-align:left;display:grid;gap:14px}
+.ri-steps li{display:flex;gap:12px;align-items:flex-start}
+.ri-steps i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#FFF8EE;font:800 14px/26px Fraunces,Georgia,serif;font-style:normal;text-align:center}
+.ri-steps li>div{flex:1;min-width:0}
+.ri-steps p{margin:2px 0 8px;font-size:15px;line-height:1.35;font-weight:600}
+.ri-store{display:inline-block}
+.ri-store img{display:block;height:44px;width:auto}
+.ri-open{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:12px;background:var(--ink);color:#FFF8EE;font-weight:700;font-size:16px;text-decoration:none}
+.ri-code{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:10px 12px 8px;border:1.5px dashed var(--line);border-radius:14px;background:#fff;color:var(--ink);font-family:inherit;cursor:pointer}
+.ri-code b{font:800 34px/1 Fraunces,Georgia,serif;letter-spacing:.14em;padding-left:.14em;user-select:all;-webkit-user-select:all}
+.ri-copy{font-size:12.5px;color:var(--ink2)}
+.ri-c{display:none!important}
+.ri.has-code .ri-c{display:flex!important}
+.ri-home{margin:18px 0 0;font-size:15px}
+.ri-home a{color:var(--acc)}
+.ri.has-code .ri-home{display:none}
+.is-android .ri-steps{display:none}
+.is-android .ri.has-code .ri-home,.is-android .ri-home{display:block}
+.ri .wl{margin-bottom:4px}
+.ri .wl-f input{background:#fff}
+.ri .wl-t{color:var(--ink2);opacity:1}
+@media (min-width:900px){.ri h1{font-size:44px}.ri-main{width:min(100%,480px)}}
+</style>

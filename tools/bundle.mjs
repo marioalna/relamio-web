@@ -11,4 +11,9 @@ const out = new URL('../src/generated/', import.meta.url);
 mkdirSync(out, { recursive: true });
 writeFileSync(new URL('landing.css', out), transformSync(css, { loader: 'css', minify: true }).code);
 writeFileSync(new URL('landing.js', out), transformSync(js, { loader: 'js', minify: true, target: 'safari15' }).code);
+// Small scripts shared by every page (rl.js) and the invite page (r.js).
+for (const f of ['rl.js', 'r.js']) {
+  const src = readFileSync(new URL(`../src/scripts/${f}`, import.meta.url), 'utf8');
+  writeFileSync(new URL(f, out), transformSync(src, { loader: 'js', minify: true, target: 'safari15' }).code);
+}
 console.log('landing bundled');

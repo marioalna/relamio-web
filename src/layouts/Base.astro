@@ -1,15 +1,18 @@
 ---
-interface Props { title: string; description: string; path: string; }
-const { title, description, path } = Astro.props;
+import rl from '../generated/rl.js?url';
+import '../styles/wait.css';
+interface Props { title: string; description: string; path: string; ct?: string; noindex?: boolean; }
+const { title, description, path, ct, noindex } = Astro.props;
 const url = path === '/' ? 'https://relamio.com' : 'https://relamio.com' + path;
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es" data-ct={ct}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://eu.i.posthog.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://eu.i.posthog.com https://api.relamio.com; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+{noindex && <meta name="robots" content="noindex">}
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={url}>
@@ -29,6 +32,7 @@ const url = path === '/' ? 'https://relamio.com' : 'https://relamio.com' + path;
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Relamio: tus comidas de la semana, resueltas.">
 <meta name="twitter:card" content="summary_large_image">
+<script is:inline src={rl}></script>
 </head>
 <slot />
 </html>

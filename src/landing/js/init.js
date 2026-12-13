@@ -169,25 +169,10 @@ addEventListener("DOMContentLoaded", () => {
   R14.sign();
 });
 (() => {
-  const KEY = "phc_tyFmZUvvWbnEmKreSrVEcLWqMY6toDD5NmP95nVSzUdi";
-  const id = crypto.randomUUID && crypto.randomUUID() || String(Math.random()).slice(2);
-  const send = (event, props = {}) => {
-    const body = JSON.stringify({ api_key: KEY, event, distinct_id: id, properties: Object.assign({
-      $process_person_profile: false,
-      $current_url: location.origin + location.pathname,
-      $referrer: document.referrer || "$direct",
-      site: "web",
-      lang: document.documentElement.lang,
-      $screen_width: screen.width
-    }, props) });
-    try {
-      navigator.sendBeacon("https://eu.i.posthog.com/i/v0/e/", new Blob([body], { type: "text/plain" }));
-    } catch (e) {
-    }
-  };
-  send("$pageview", { utm_source: new URLSearchParams(location.search).get("utm_source") || void 0 });
+  // The beacon itself (cookieless, no person profiles) lives in src/scripts/rl.js, shared by every page.
+  RL.send("$pageview", RL.utm());
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-store]");
-    if (a) send("app_store_click", { where: a.closest(".dock") ? "dock" : a.closest("footer") ? "close" : "page" });
+    if (a) RL.send("app_store_click", { where: a.closest(".dock") ? "dock" : a.closest("footer") ? "close" : "page", ct: RL.ct });
   });
 })();
