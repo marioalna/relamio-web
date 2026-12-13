@@ -13,8 +13,10 @@
   const html = document.documentElement;
   const q = new URLSearchParams(location.search);
   const clean = (v) => (v || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
-  // A page can force its campaign (the invite page: <html data-ct="invite">).
-  const ct = clean(html.dataset.ct) || clean(q.get("ct")) || clean(q.get("utm_campaign")) || clean(q.get("utm_source")) || "web";
+  // A page can force its campaign (the invite page: <html data-ct="invite">), except a creator's
+  // link (cr-<handle>, marketing/departments/distribution/channels/creators.md), which keeps its own.
+  const asked = clean(q.get("ct")) || clean(q.get("utm_campaign")) || clean(q.get("utm_source"));
+  const ct = (asked.startsWith("cr-") && asked) || clean(html.dataset.ct) || asked || "web";
   const android = /Android/i.test(navigator.userAgent);
   if (android) html.classList.add("is-android");
 
