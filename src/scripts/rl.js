@@ -4,7 +4,7 @@
 (() => {
   // Apple "provider token" (App Store Connect › App Analytics › Campaigns). Until it is set,
   // links carry only ct and mt: Apple ignores ct without pt, which is harmless.
-  const PT = "PT_PENDIENTE";
+  const PT = "129427748";
   const STORE = "https://apps.apple.com/es/app/relamio/id6826261326";
   const API = "https://api.relamio.com/v1/waitlist";
   const CONSENT = "2026-12-13"; // version of the waitlist text shown next to the form
